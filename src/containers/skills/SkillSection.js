@@ -31,16 +31,11 @@ function SkillSection() {
               <div className="skills-text-div">
                 <h3 className="skills-heading" style={{ color: theme.text }}>
                   {skill.title}
-                  <span style={{
-                    position: "absolute", bottom: "-8px", left: 0,
-                    width: "60px", height: "3px",
-                    backgroundColor: theme.accentColor, borderRadius: "2px",
-                  }} />
                 </h3>
                 <div className="skills-icons-wrapper">
                   <SoftwareSkill logos={skill.softwareSkills} />
                 </div>
-                <div>
+                <div className="skills-capabilities">
                   {skill.skills.map((skillSentence) => (
                     <p key={skillSentence} className="subTitle skills-text" style={{ color: theme.secondaryText }}>
                       {skillSentence}

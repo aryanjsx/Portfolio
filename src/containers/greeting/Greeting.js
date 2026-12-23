@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { useTheme } from "../../context/ThemeContext";
 import FeelingProud from "./FeelingProud";
 
-const ROLES = ["Software Engineer", "Gen AI Developer", "Full-Stack Engineer"];
+const ROLES = ["Data Engineer", "AWS Data Engineer", "PySpark Developer"];
 const TYPE_SPEED = 100;
 const DELETE_SPEED = 60;
 const PAUSE_AFTER_TYPE = 1800;
@@ -94,7 +94,7 @@ export default function Greeting({ hoveredNav }) {
             <h1 id="greeting-heading" className="greeting-name" style={{ color: theme.text }}>
               Aryan Kumar{" "}
             </h1>
-            <h2 className="visually-hidden">Software Engineer & Full Stack Developer</h2>
+            <h2 className="visually-hidden">Data Engineer | AWS | PySpark | SQL</h2>
             <p className="greeting-role" style={{ color: theme.text }}>
               I&apos;m a{" "}
               <span className="role-highlight" style={{ color: theme.accentColor }}>

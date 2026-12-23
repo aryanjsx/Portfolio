@@ -2,7 +2,7 @@ export const degrees = {
   degrees: [
     {
       title: "Bengal Institute of Technology",
-      subtitle: "Bachelor's of Technology",
+      subtitle: "B. Tech, Information Technology",
       logo_path: "b.png",
       duration: "Aug 2019 - June 2023",
       descriptions: ["CGPA: 8.6"],

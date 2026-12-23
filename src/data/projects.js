@@ -1,6 +1,6 @@
 export const projectsHeader = {
   description:
-    "My projects make use of a vast variety of the latest technology tools. 🚀 I excel in creating both Web Development and Software Development projects. Below, you'll find some of my projects. Please note that not all mentioned projects are on GitHub yet. 🌐🛠️",
+    "My portfolio includes data engineering, cloud architecture, developer tooling, and full-stack projects. Below is a selection of platforms and systems I have designed and built. 🚀",
 };
 
 export const npmPackages = {
@@ -51,6 +51,68 @@ export const npmPackages = {
 
 export const projects = {
   data: [
+    {
+      id: "aws-retail-data-lake",
+      name: "AWS Retail Data Lake",
+      shortDescription:
+        "End-to-end AWS data lake for retail analytics and reporting.",
+      description:
+        "Designed a cloud-native retail data lake with raw, cleansed, and curated zones, serverless processing, Redshift reporting, and production monitoring.",
+      languages: [
+        { name: "AWS S3", iconifyClass: "logos:aws-s3" },
+        { name: "PySpark", iconifyClass: "logos:python" },
+        { name: "AWS Glue", iconifyClass: "logos:aws" },
+        { name: "Redshift", iconifyClass: "logos:aws" },
+        { name: "Athena", iconifyClass: "logos:aws" },
+        { name: "Lambda", iconifyClass: "logos:aws-lambda" },
+      ],
+      problem:
+        "Retail datasets are often stored in inconsistent formats and isolated sources, making reporting unreliable and data quality difficult to verify.",
+      solution:
+        "Built an end-to-end AWS data lake that ingests retail data into raw storage, cleans and transforms it with PySpark on AWS Glue, and publishes curated Parquet datasets for Redshift analytics and Athena queries.",
+      techStack: [
+        "Amazon S3",
+        "AWS Glue",
+        "Glue Crawlers",
+        "AWS Lambda",
+        "Amazon Athena",
+        "PySpark",
+        "Amazon Redshift",
+        "CloudWatch",
+        "SNS",
+      ],
+      features: [
+        "Created raw, cleansed, and curated zones in Amazon S3",
+        "Built PySpark ETL jobs in AWS Glue and automated schema discovery with Glue Crawlers",
+        "Loaded curated datasets into Amazon Redshift for business reporting",
+        "Used Amazon Athena for validation and ad hoc analysis",
+        "Automated event-driven processing with AWS Lambda",
+        "Configured CloudWatch monitoring and SNS alerts for job failures",
+        "Optimized Parquet storage and partitioning to improve query performance",
+      ],
+      technicalDecisions: [
+        "Used S3 zone separation to establish clear data lifecycle and quality boundaries",
+        "Selected PySpark and AWS Glue for scalable distributed data transformation",
+        "Stored curated datasets as partitioned Parquet to reduce scan and processing costs",
+        "Used the Glue Data Catalog as the central metadata layer",
+        "Added Redshift for governed analytical workloads and Athena for lightweight exploration",
+      ],
+      challenges: [
+        "Handling schema variation across retail data sources",
+        "Balancing partition granularity with data volume and query patterns",
+        "Designing recoverable, observable, and alertable pipeline failures",
+      ],
+      outcomes: [
+        "Delivered a query-ready analytical data lake for retail reporting",
+        "Improved data discoverability through centralized metadata and schema automation",
+        "Reduced processing and query costs through partitioning and Parquet optimization",
+        "Established monitoring and alerts for reliable production operation",
+      ],
+      architectureDiagram: "",
+      screenshots: [],
+      githubUrl: "",
+      liveUrl: "",
+    },
     {
       id: "know-india",
       name: "Know India",

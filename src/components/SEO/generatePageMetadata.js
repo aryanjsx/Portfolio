@@ -2,9 +2,9 @@ const BASE_URL = "https://aryankr.in";
 const DEFAULT_IMAGE = `${BASE_URL}/seo/og-image.svg`;
 
 const GLOBAL_TITLE =
-  "Aryan Kumar | Software Engineer | Gen AI Developer | Full-Stack Developer";
+  "Aryan Kumar | AWS Data Engineer | PySpark | SQL";
 const GLOBAL_DESCRIPTION =
-  "Official portfolio of Aryan Kumar, Software Engineer specializing in DevOps, Azure, system architecture, and full-stack development. Explore projects, resume, and contact.";
+  "Official portfolio of Aryan Kumar, AWS Data Engineer specializing in PySpark, SQL, ETL/ELT, data lakes, and Amazon Redshift.";
 
 export function generatePageMetadata({
   title,
@@ -21,7 +21,7 @@ export function generatePageMetadata({
       ? BASE_URL
       : `${BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
   const defaultKeywords =
-    "aryanjsx, aryan kumar developer, aryanjsx github, aryanjsx portfolio, aryan kumar devops engineer, aryan kumar software engineer, full stack developer, software engineer portfolio, aryan kumar azure, aryanjsx npm";
+    "aryanjsx, aryan kumar data engineer, aws data engineer, pyspark, python, sql, aws glue, amazon redshift, amazon athena, data lake";
   const siteKeywords = keywords || defaultKeywords;
 
   return {
@@ -42,7 +42,7 @@ export function generatePageMetadata({
           width: 1200,
           height: 630,
           type: "image/svg+xml",
-          alt: "Aryan Kumar — Software Engineer | Full Stack Developer | Gen AI Developer",
+          alt: "Aryan Kumar — AWS Data Engineer",
         },
       ],
       siteName: "Aryan Kumar (aryanjsx)",

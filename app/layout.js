@@ -35,11 +35,11 @@ const googleSans = localFont({
 
 export const metadata = {
   metadataBase: new URL("https://aryankr.in"),
-  title: "Aryan Kumar | Software Engineer",
+  title: "Aryan Kumar | Data Engineer",
   description:
-    "Official portfolio of Aryan Kumar, Software Engineer specializing in DevOps, Azure, system architecture, and full-stack development. Explore projects, resume, and contact.",
+    "Official portfolio of Aryan Kumar, AWS Data Engineer specializing in PySpark, SQL, ETL/ELT, data lakes, and Amazon Redshift.",
   keywords:
-    "aryan kumar, aryan kumar developer, aryan kumar github, aryan kumar portfolio, aryan kumar gen ai developer, aryan kumar devops engineer, aryan kumar software engineer, full stack developer, software engineer portfolio, aryan kumar azure, aryan kumar npm",
+    "aryan kumar, aryan kumar data engineer, aws data engineer, pyspark, python, sql, aws glue, amazon redshift, amazon athena, data lake, aryan kumar portfolio",
   authors: [{ name: "Aryan Kumar" }],
   creator: "aryan kumar",
   icons: {
@@ -58,15 +58,15 @@ export const metadata = {
     locale: "en_US",
     url: "https://aryankr.in",
     siteName: "Aryan Kumar Portfolio",
-    title: "Aryan Kumar | Software Engineer",
+    title: "Aryan Kumar | Data Engineer",
     description:
-      "Official portfolio of Aryan Kumar, Software Engineer specializing in DevOps, Azure, system architecture, and full-stack development.",
+      "Official portfolio of Aryan Kumar, AWS Data Engineer specializing in PySpark, SQL, ETL/ELT, data lakes, and Amazon Redshift.",
     images: [
       {
         url: "/seo/og-image.svg",
         width: 1200,
         height: 630,
-        alt: "Aryan Kumar — Software Engineer",
+        alt: "Aryan Kumar — Data Engineer",
       },
     ],
   },
@@ -134,7 +134,7 @@ export default function RootLayout({ children }) {
             }}
           >
             <h1>Aryan Kumar</h1>
-            <p>Software Engineer</p>
+            <p>Data Engineer</p>
             <p>
               Please enable JavaScript to view this portfolio at{" "}
               <a href="https://aryankr.in">aryankr.in</a>.

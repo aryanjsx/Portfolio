@@ -20,8 +20,7 @@ export default function BrandSEO() {
     <section className="visually-hidden" aria-hidden="true">
       <h2>About Aryan Kumar</h2>
       <p>
-        Aryan Kumar, is a Software Engineer with expertise in GEN AI, DevOps, Azure cloud infrastructure, system architecture,
-        and full-stack development. He actively contributes to open-source projects, publishes npm packages, PyPI packages, and writes technical articles on modern engineering practices. He is also a contributor to the open-source community.
+        Aryan Kumar is a Data Engineer building AWS ETL/ELT pipelines with Python, PySpark, SQL, Amazon S3, AWS Glue, Amazon Redshift, Athena, Lambda, Kinesis, and CloudWatch.
       </p>
       <h3>Find Aryan Kumar on</h3>
       <ul>

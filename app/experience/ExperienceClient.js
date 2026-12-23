@@ -45,7 +45,7 @@ export default function ExperienceClient() {
               <h2 className="experience-heading-sub-text" style={{ color: theme.text }}>
                 {experience.subtitle}
               </h2>
-              <h3 className="visually-hidden">Software Engineer Experience</h3>
+              <h3 className="visually-hidden">Data Engineering Experience</h3>
               <p className="experience-header-detail-text subTitle" style={{ color: theme.secondaryText }}>
                 {experience.description}
               </p>
@@ -81,7 +81,7 @@ export default function ExperienceClient() {
                     <div className="timeline-card-header">
                       <Image className="company-logo"
                         src={EXPERIENCE_LOGO_MAP[exp.logo_path] || DEFAULT_LOGO}
-                        alt={`Aryan Kumar — ${exp.title} at ${exp.company} — Software Engineer experience`}
+                        alt={`Aryan Kumar — ${exp.title} at ${exp.company} — Data Engineering experience`}
                         width={48} height={48}
                         style={{ backgroundColor: theme.body, border: `1px solid ${theme.text}10`, objectFit: "contain" }} />
                       <div className="timeline-card-info">

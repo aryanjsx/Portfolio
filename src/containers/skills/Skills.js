@@ -12,7 +12,7 @@ export default function Skills() {
             What I Do
           </h2>
           <p className="skills-subheader" style={{ color: theme.secondaryText }}>
-            Passionate about creating impactful solutions with modern technologies
+            Building reliable AWS data platforms with Python, PySpark, SQL, and cloud-native services
           </p>
         </Fade>
       </div>
