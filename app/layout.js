@@ -1,15 +1,8 @@
 import localFont from "next/font/local";
-import { personSchema, websiteSchema } from "../src/utils/structuredData";
+import { personSchema, websiteSchema, toJsonLd } from "../src/utils/structuredData";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import Providers from "./Providers";
 import "../src/styles/globals.css";
-import "../src/styles/social-icons.css";
-
-const montserrat = localFont({
-  src: "../public/fonts/Montserrat-Regular.ttf",
-  variable: "--font-montserrat",
-  display: "swap",
-});
 
 const googleSans = localFont({
   src: [
@@ -43,8 +36,12 @@ export const metadata = {
   authors: [{ name: "Aryan Kumar" }],
   creator: "aryan kumar",
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icons/icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: { url: "/icons/apple-touch-icon.png", sizes: "180x180" },
   },
   manifest: "/manifest.json",
   verification: {
@@ -61,14 +58,6 @@ export const metadata = {
     title: "Aryan Kumar | Data Engineer",
     description:
       "Official portfolio of Aryan Kumar, AWS Data Engineer specializing in PySpark, SQL, ETL/ELT, data lakes, and Amazon Redshift.",
-    images: [
-      {
-        url: "/seo/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: "Aryan Kumar — Data Engineer",
-      },
-    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -78,25 +67,26 @@ export const metadata = {
   other: {
     "google-adsense-account": "ca-pub-3385842186855848",
     "p:domain_verify": "418e0f35dde54082f7dbadfd645efa36",
-    "msapplication-TileColor": "#000000",
-    "msapplication-TileImage": "/logo.png",
+    "msapplication-TileColor": "#0b0b0c",
+    "msapplication-TileImage": "/icons/icon-192.png",
   },
 };
 
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0c" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+  ],
+};
+
+// Runs before paint so the saved theme is applied without a flash.
+const bootScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");t=(t==="light"||t==="dark")?t:"dark";d.setAttribute("data-theme",t);d.style.colorScheme=t}catch(e){d.setAttribute("data-theme","dark");d.style.colorScheme="dark"}})()`;
+
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${montserrat.variable} ${googleSans.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={googleSans.variable} suppressHydrationWarning>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t}else{document.documentElement.setAttribute("data-theme","dark");document.documentElement.style.colorScheme="dark"}}catch(e){document.documentElement.setAttribute("data-theme","dark");document.documentElement.style.colorScheme="dark"}})()`,
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <link rel="me" href="https://github.com/aryanjsx" />
         <link rel="me" href="https://www.linkedin.com/in/aryanjsx" />
         <link rel="me" href="https://x.com/aryanjsx" />
@@ -117,22 +107,16 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="https://api.github.com" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+          dangerouslySetInnerHTML={{ __html: toJsonLd(personSchema) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+          dangerouslySetInnerHTML={{ __html: toJsonLd(websiteSchema) }}
         />
       </head>
       <body>
         <noscript>
-          <div
-            style={{
-              padding: "40px",
-              textAlign: "center",
-              fontFamily: "sans-serif",
-            }}
-          >
+          <div className="noscript">
             <h1>Aryan Kumar</h1>
             <p>Data Engineer</p>
             <p>

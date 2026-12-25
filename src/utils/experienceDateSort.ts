@@ -13,9 +13,17 @@ const MONTH_TO_NUM: Record<string, string> = {
   dec: "12", december: "12",
 };
 
-export function formatDuration(startDate: string, endDate: string | null): string {
+interface ExperienceEntry {
+  startDate?: string | null;
+}
+
+interface ExperienceSectionLike {
+  experiences: ExperienceEntry[];
+}
+
+export function formatDuration(startDate: string, endDate: string | null, now: Date = new Date()): string {
   const start = new Date(startDate);
-  const end = endDate ? new Date(endDate) : new Date();
+  const end = endDate ? new Date(endDate) : now;
 
   let years = end.getFullYear() - start.getFullYear();
   let months = end.getMonth() - start.getMonth();
@@ -31,6 +39,23 @@ export function formatDuration(startDate: string, endDate: string | null): strin
   if (years > 0) parts.push(`${years} yr${years > 1 ? "s" : ""}`);
   if (months > 0) parts.push(`${months} mo${months > 1 ? "s" : ""}`);
   return parts.join(" ");
+}
+
+export function getEarliestStartDate(sections: ExperienceSectionLike[]): string | null {
+  const allDates = sections
+    .flatMap((s) => s.experiences)
+    .map((e) => e.startDate)
+    .filter((d): d is string => Boolean(d));
+  if (allDates.length === 0) return null;
+  return [...allDates].sort()[0];
+}
+
+export function getYearsOfExperience(sections: ExperienceSectionLike[], now: Date = new Date()): number {
+  const earliestDate = getEarliestStartDate(sections);
+  if (!earliestDate) return 0;
+  const earliest = new Date(earliestDate);
+  const years = (now.getTime() - earliest.getTime()) / (365.25 * 24 * 60 * 60 * 1000);
+  return Math.floor(years);
 }
 
 export function getEndDateSortKey(duration: string | null | undefined): string {

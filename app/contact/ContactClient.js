@@ -1,147 +1,87 @@
 "use client";
 
 import Image from "next/image";
-import Header from "../../src/components/header/Header";
-import Footer from "../../src/components/footer/Footer";
-import SocialMedia from "../../src/components/socialMedia/SocialMedia";
-import BlogsImg from "../../src/assets/illustrations/BlogsImg";
-import { Fade } from "react-awesome-reveal";
+import Link from "next/link";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import PageShell from "../../src/components/layout/PageShell";
+import PageHero from "../../src/components/layout/PageHero";
+import Section from "../../src/components/ui/Section";
 import { greeting } from "../../src/data/greeting";
+import { socialMediaLinks } from "../../src/data/socialMedia";
 import { contactPageData } from "../../src/data/contact";
-import { useTheme } from "../../src/context/ThemeContext";
 
-const ContactData = contactPageData.contactSection;
-const blogSection = contactPageData.blogSection;
+const CHANNELS = [
+  { label: "LinkedIn", href: socialMediaLinks.linkedin },
+  { label: "GitHub", href: socialMediaLinks.github },
+  { label: "Medium", href: contactPageData.blogSection.link },
+  { label: "X", href: socialMediaLinks.twitter },
+  { label: "Instagram", href: socialMediaLinks.instagram },
+  { label: "LeetCode", href: socialMediaLinks.leetcode },
+  { label: "HackerRank", href: socialMediaLinks.hackerrank },
+  { label: "CodeChef", href: socialMediaLinks.codechef },
+  { label: "GeeksforGeeks", href: socialMediaLinks.gfg },
+];
+
+function displayUrl(href) {
+  try {
+    const url = new URL(href);
+    return `${url.hostname.replace(/^www\./, "")}${url.pathname.replace(/\/$/, "")}`;
+  } catch {
+    return href;
+  }
+}
 
 export default function ContactClient() {
-  const { theme } = useTheme();
+  const { contactSection, blogSection } = contactPageData;
 
   return (
-    <div className="contact-main">
-      <Header />
-      <main id="main-content" className="basic-contact">
-        <Fade direction="down" duration={2000} triggerOnce>
-          <div className="contact-heading-div">
-            <div className="contact-heading-img-div">
-              <div className="profile-pic-wrapper">
-                <div
-                  className="profile-pic-ring"
-                  style={{ borderColor: theme.accentColor }}
-                />
-                <Image
-                  className="profile-pic"
-                  src={`/images/${ContactData.profile_image_path}`}
-                  alt="Contact Aryan Kumar"
-                  width={200}
-                  height={200}
-                  priority
-                  style={{
-                    border: `4px solid ${theme.imageDark}`,
-                    boxShadow: `0 20px 50px ${theme.text}20`,
-                  }}
-                />
-              </div>
-            </div>
-            <div className="contact-heading-text-div">
-              <div
-                className="availability-badge"
-                style={{ backgroundColor: "#10B98120", color: "#10B981" }}
-              >
-                <span
-                  className="availability-dot"
-                  style={{ backgroundColor: "#10B981" }}
-                />
-                Available for opportunities
-              </div>
-              <h1
-                className="contact-heading-text"
-                style={{ color: theme.text, marginTop: "20px" }}
-              >
-                Contact Me
-              </h1>
-              <h2
-                className="contact-heading-sub-text"
-                style={{ color: theme.accentColor }}
-              >
-                Let&apos;s Work Together
-              </h2>
-              <p
-                className="contact-header-detail-text subTitle"
-                style={{ color: theme.secondaryText }}
-              >
-                {ContactData.description}
-              </p>
-              <div className="contact-social">
-                <SocialMedia />
-              </div>
-              <div className="contact-buttons">
-                <a
-                  className="btn-primary"
-                  href={`mailto:${greeting.mail}`}
-                  style={{
-                    backgroundColor: theme.accentColor,
-                    boxShadow: `0 4px 15px ${theme.accentColor}50`,
-                  }}
-                >
-                  <span>📧</span>
-                  <span>Send Email</span>
-                </a>
-                <a
-                  className="btn-secondary"
-                  href={greeting.resumeLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    borderColor: theme.accentColor,
-                    color: theme.accentColor,
-                  }}
-                >
-                  <span>📄</span>
-                  <span>View Resume</span>
-                </a>
-              </div>
-            </div>
+    <PageShell>
+      <PageHero
+        title="Contact"
+        subtitle="Open to data engineering roles, freelance pipeline work and interesting collaborations. Email is the fastest way to reach me."
+      >
+        <div className="profile">
+          <Image
+            className="profile__photo"
+            src={`/images/${contactSection.profile_image_path}`}
+            alt={greeting.full_name}
+            width={128}
+            height={128}
+            priority
+          />
+          <div>
+            <p className="profile__name">{greeting.full_name}</p>
+            <a className="link muted" href={`mailto:${greeting.mail}`}>
+              {greeting.mail}
+            </a>
           </div>
-        </Fade>
-        
-        <section className="blog-section">
-          <Fade direction="up" duration={2000} triggerOnce>
-            <div className="blog-heading-div">
-              <div className="blog-heading-text-div">
-                <h3 className="blog-heading-text" style={{ color: theme.text }}>
-                  {blogSection.title}
-                </h3>
-                <p
-                  className="blog-header-detail-text subTitle"
-                  style={{ color: theme.secondaryText }}
-                >
-                  {blogSection.subtitle}
-                </p>
-                <div className="blogsite-btn-div">
-                  <a
-                    className="btn-primary"
-                    href={blogSection.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{
-                      backgroundColor: theme.accentColor,
-                      boxShadow: `0 4px 15px ${theme.accentColor}50`,
-                    }}
-                  >
-                    <span>📝</span>
-                    <span>Read My Blogs at medium (@aryanjsx)</span>
-                  </a>
-                </div>
-              </div>
-              <div className="blog-heading-img-div" aria-hidden="true">
-                <BlogsImg theme={theme} />
-              </div>
-            </div>
-          </Fade>
-        </section>
-        
-      </main>
-      <Footer />
-    </div>
+        </div>
+      </PageHero>
+
+      <Section id="elsewhere-title" title="Elsewhere">
+        <ul className="channels">
+          {CHANNELS.map((channel) => (
+            <li key={channel.label}>
+              <a className="channel" href={channel.href} target="_blank" rel="noopener noreferrer">
+                <span className="channel__label">{channel.label}</span>
+                <span className="channel__value">
+                  {displayUrl(channel.href)} <FaArrowUpRightFromSquare aria-hidden="true" />
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="writing-title" title="Writing">
+        <p className="muted">
+          {blogSection.subtitle}{" "}
+          <Link className="link" href="/writing">
+            Read the articles
+          </Link>
+          .
+        </p>
+      </Section>
+    </PageShell>
   );
 }

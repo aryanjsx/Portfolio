@@ -1,108 +1,93 @@
 export const skills = {
-  data: [
+  title: "The stack, layer by layer",
+  subtitle:
+    "Tools I use to move data from raw landing zones to governed, query-ready tables, grouped the way a pipeline actually flows.",
+  layers: [
     {
-      title: "AWS Data Engineering",
-      fileName: "FullStackImg",
-      skills: [
-        "⚡ Building batch and streaming ETL/ELT pipelines with Python and PySpark",
-        "⚡ Processing XML, JSON, CSV, Avro, and Parquet data in AWS data lakes",
-        "⚡ Designing partitioned Parquet datasets and data warehouse models",
-        "⚡ Automating schema discovery and metadata management with AWS Glue",
-        "⚡ Loading analytics datasets into Amazon Redshift and validating them with Athena",
-        "⚡ Building event-driven workflows and monitoring pipelines with Lambda, Kinesis, CloudWatch, and SNS",
+      id: "ingest",
+      stage: "01",
+      title: "Ingest",
+      summary: "Land batch files and streaming events reliably, the moment they arrive.",
+      tools: [
+        { name: "Amazon Kinesis", icon: "logos:aws-kinesis" },
+        { name: "AWS Lambda", icon: "logos:aws-lambda" },
+        { name: "Amazon S3", icon: "logos:aws-s3" },
+        { name: "XML / JSON / CSV", icon: "mdi:code-json" },
       ],
-      softwareSkills: [
-        {
-          skillName: "Python",
-          fontAwesomeClassname: "logos:python",
-          style: { backgroundColor: "transparent", color: "#3776AB" },
-        },
-        {
-          skillName: "PySpark",
-          fontAwesomeClassname: "simple-icons:apachespark",
-          style: { color: "#E25A1C" },
-        },
-        {
-          skillName: "SQL",
-          fontAwesomeClassname: "simple-icons:mysql",
-          style: { color: "#4479A1" },
-        },
-        {
-          skillName: "Apache Spark",
-          fontAwesomeClassname: "simple-icons:apachespark",
-          style: { color: "#E25A1C" },
-        },
-        {
-          skillName: "AWS",
-          fontAwesomeClassname: "simple-icons:amazonaws",
-          style: { color: "#FF9900" },
-        },
-        {
-          skillName: "Amazon S3",
-          fontAwesomeClassname: "simple-icons:amazons3",
-          style: { color: "#569A31" },
-        },
-        {
-          skillName: "AWS Glue",
-          fontAwesomeClassname: "simple-icons:amazonaws",
-          style: { color: "#FF9900" },
-        },
-        {
-          skillName: "Amazon Redshift",
-          fontAwesomeClassname: "simple-icons:amazonredshift",
-          style: { color: "#8C4FFF" },
-        },
-        {
-          skillName: "Amazon Athena",
-          fontAwesomeClassname: "simple-icons:amazonaws",
-          style: { color: "#FF9900" },
-        },
-        {
-          skillName: "AWS Lambda",
-          fontAwesomeClassname: "simple-icons:awslambda",
-          style: { color: "#FF9900" },
-        },
-        {
-          skillName: "Amazon Kinesis",
-          fontAwesomeClassname: "simple-icons:amazonaws",
-          style: { color: "#FF9900" },
-        },
-        {
-          skillName: "CloudWatch",
-          fontAwesomeClassname: "simple-icons:amazonaws",
-          style: { color: "#FF9900" },
-        },
-        {
-          skillName: "Amazon SNS",
-          fontAwesomeClassname: "simple-icons:amazonaws",
-          style: { color: "#FF9900" },
-        },
-        {
-          skillName: "Git",
-          fontAwesomeClassname: "simple-icons:git",
-          style: { color: "#E94E32" },
-        },
-        {
-          skillName: "Linux",
-          fontAwesomeClassname: "simple-icons:linux",
-          style: { color: "#FCC624" },
-        },
-        {
-          skillName: "Terraform",
-          fontAwesomeClassname: "simple-icons:terraform",
-          style: { color: "#7B42BC" },
-        },
-        {
-          skillName: "GitLab CI/CD",
-          fontAwesomeClassname: "simple-icons:gitlab",
-          style: { color: "#FC6D26" },
-        },
-        {
-          skillName: "MySQL",
-          fontAwesomeClassname: "simple-icons:mysql",
-          style: { color: "#4479A1" },
-        },
+    },
+    {
+      id: "process",
+      stage: "02",
+      title: "Transform",
+      summary: "Clean, validate and reshape large semi-structured datasets with distributed compute.",
+      tools: [
+        { name: "Apache Spark", icon: "devicon:apachespark" },
+        { name: "PySpark", icon: "logos:python" },
+        { name: "AWS Glue", icon: "logos:aws-glue" },
+        { name: "Python", icon: "logos:python" },
+      ],
+    },
+    {
+      id: "store",
+      stage: "03",
+      title: "Store & Catalog",
+      summary: "Partitioned, columnar data lakes with automated schema discovery.",
+      tools: [
+        { name: "Parquet", icon: "simple-icons:apacheparquet" },
+        { name: "Glue Data Catalog", icon: "logos:aws-glue" },
+        { name: "Glue Crawlers", icon: "logos:aws-glue" },
+        { name: "MySQL", icon: "logos:mysql" },
+      ],
+    },
+    {
+      id: "serve",
+      stage: "04",
+      title: "Serve & Query",
+      summary: "Warehouse models and ad hoc SQL for analytics, BI and validation.",
+      tools: [
+        { name: "Amazon Redshift", icon: "logos:aws-redshift" },
+        { name: "Amazon Athena", icon: "logos:aws-athena" },
+        { name: "SQL", icon: "mdi:database-search" },
+      ],
+    },
+    {
+      id: "operate",
+      stage: "05",
+      title: "Observe & Ship",
+      summary: "Monitoring, alerting, infrastructure as code and CI/CD for production pipelines.",
+      tools: [
+        { name: "CloudWatch", icon: "logos:aws-cloudwatch" },
+        { name: "Amazon SNS", icon: "logos:aws-sns" },
+        { name: "Terraform", icon: "logos:terraform-icon" },
+        { name: "GitLab CI/CD", icon: "logos:gitlab-icon" },
+        { name: "Git", icon: "logos:git-icon" },
+        { name: "Linux", icon: "logos:linux-tux" },
       ],
     },
   ],
+  marquee: [
+    "Python",
+    "PySpark",
+    "SQL",
+    "Apache Spark",
+    "AWS Glue",
+    "Amazon S3",
+    "Amazon Redshift",
+    "Amazon Athena",
+    "AWS Lambda",
+    "Amazon Kinesis",
+    "CloudWatch",
+    "Parquet",
+    "Data Lakes",
+    "ETL / ELT",
+    "Data Modelling",
+    "Data Quality",
+    "Terraform",
+  ],
 };
+
+export function getTechnologyCount() {
+  const names = new Set();
+  skills.layers.forEach((layer) => layer.tools.forEach((tool) => names.add(tool.name)));
+  return names.size;
+}

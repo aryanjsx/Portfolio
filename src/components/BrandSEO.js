@@ -26,7 +26,7 @@ export default function BrandSEO() {
       <ul>
         {platforms.map((p) => (
           <li key={p.name}>
-            <a href={p.url} target="_blank" rel="noopener noreferrer">
+            <a href={p.url} target="_blank" rel="noopener noreferrer" tabIndex={-1}>
               {p.name} — {p.handle}
             </a>
           </li>

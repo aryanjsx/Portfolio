@@ -24,6 +24,7 @@ module.exports = {
       "/developer": 0.9,
       "/experience": 0.8,
       "/education": 0.8,
+      "/writing": 0.8,
       "/contact": 0.7,
     };
 
@@ -33,6 +34,7 @@ module.exports = {
       "/developer": "weekly",
       "/experience": "monthly",
       "/education": "monthly",
+      "/writing": "weekly",
       "/contact": "monthly",
     };
 

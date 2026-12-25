@@ -1,6 +1,6 @@
 export const contactPageData = {
   contactSection: {
-    profile_image_path: "hrishi2.png",
+    profile_image_path: "profile.webp",
     description:
       "You can reach out to me through the platforms listed below. I’ll do my best to respond as soon as possible.",
   },

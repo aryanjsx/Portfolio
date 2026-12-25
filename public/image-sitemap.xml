@@ -8,29 +8,22 @@
     <loc>https://aryankr.in</loc>
     <image:image>
       <image:loc>https://aryankr.in/logo.png</image:loc>
-      <image:title>Aryan Kumar — Software Engineer Portfolio Logo</image:title>
-      <image:caption
-            >Official logo for Aryan Kumar, Software Engineer specializing in DevOps, Azure, and AI.</image:caption>
+      <image:title>Aryan Kumar — Data Engineer Portfolio Logo</image:title>
+      <image:caption>Official logo for Aryan Kumar, Data Engineer specializing in AWS, PySpark and ETL pipelines.</image:caption>
     </image:image>
-  </url>
-
-  <url>
-    <loc>https://aryankr.in</loc>
     <image:image>
-      <image:loc>https://aryankr.in/seo/og-image.svg</image:loc>
-      <image:title>Aryan Kumar — Portfolio Open Graph Image</image:title>
-      <image:caption
-            >Open Graph image for Aryan Kumar portfolio — Software Engineer.</image:caption>
+      <image:loc>https://aryankr.in/opengraph-image</image:loc>
+      <image:title>Aryan Kumar — Portfolio Preview Image</image:title>
+      <image:caption>Preview image for the portfolio of Aryan Kumar, Data Engineer.</image:caption>
     </image:image>
   </url>
 
   <url>
     <loc>https://aryankr.in/contact</loc>
     <image:image>
-      <image:loc>https://aryankr.in/images/hrishi2.png</image:loc>
+      <image:loc>https://aryankr.in/images/profile.webp</image:loc>
       <image:title>Aryan Kumar — Profile Photo</image:title>
-      <image:caption
-            >Profile photo of Aryan Kumar, Software Engineer.</image:caption>
+      <image:caption>Profile photo of Aryan Kumar, Data Engineer.</image:caption>
     </image:image>
   </url>
 
