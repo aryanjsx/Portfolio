@@ -127,6 +127,102 @@ export const projects = {
       liveUrl: "",
     },
     {
+      id: "bankshield-fraud-data-platform",
+      name: "BankShield: Banking Fraud Data Platform",
+      category: "Data Engineering",
+      featured: true,
+      accent: "#2563eb",
+      pipeline: [
+        { label: "Generate", detail: "Python" },
+        { label: "Bronze", detail: "Amazon S3 (CSV)" },
+        { label: "Transform", detail: "PySpark on AWS Glue" },
+        { label: "Silver", detail: "Parquet on Amazon S3" },
+        { label: "Gold", detail: "Aggregated Analytics" },
+        { label: "Query", detail: "Amazon Athena" },
+      ],
+      shortDescription:
+        "End-to-end AWS banking data lake implementing Bronze, Silver, and Gold architecture for fraud analytics.",
+
+      impact: [
+        { value: "3", label: "Data Lake Layers" },
+        { value: "7", label: "Banking Datasets" },
+        { value: "2", label: "Glue ETL Jobs" },
+        { value: "100%", label: "Serverless Pipeline" },
+      ],
+
+      description:
+        "Designed and implemented a cloud-native Banking Fraud Data Platform using the Medallion Architecture. Generated realistic banking datasets, transformed raw CSV files into optimized Parquet datasets using PySpark on AWS Glue, cataloged metadata with Glue Crawlers, and queried analytical datasets using Amazon Athena.",
+
+      languages: [
+        { name: "Python", iconifyClass: "logos:python" },
+        { name: "PySpark", iconifyClass: "logos:python" },
+        { name: "Amazon S3", iconifyClass: "logos:aws-s3" },
+        { name: "AWS Glue", iconifyClass: "logos:aws-glue" },
+        { name: "Athena", iconifyClass: "logos:aws-athena" },
+        { name: "SQL", iconifyClass: "vscode-icons:file-type-sql" },
+      ],
+
+      problem:
+        "Banking systems generate large volumes of transactional data that require reliable ingestion, transformation, and querying for fraud analysis. CSV datasets alone are inefficient for analytics and lack centralized metadata management.",
+
+      solution:
+        "Built an end-to-end AWS data lake that ingests synthetic banking datasets into Amazon S3, catalogs them using AWS Glue Crawlers, transforms raw CSV files into Parquet using PySpark ETL jobs, organizes data into Bronze, Silver, and Gold layers, and enables analytical querying with Amazon Athena.",
+
+      techStack: [
+        "Python",
+        "PySpark",
+        "Amazon S3",
+        "AWS Glue",
+        "Glue Crawlers",
+        "Glue Data Catalog",
+        "Amazon Athena",
+        "SQL",
+        "Apache Parquet",
+        "NumPy",
+        "Pandas",
+      ],
+
+      features: [
+        "Generated realistic banking datasets including branches, customers, accounts, cards, merchants, transactions, and fraud transactions",
+        "Implemented Medallion Architecture with Bronze, Silver, and Gold layers",
+        "Stored raw CSV datasets in Amazon S3 Bronze layer",
+        "Built PySpark ETL pipelines using AWS Glue Script Editor",
+        "Converted CSV datasets into optimized Parquet format",
+        "Configured Glue Crawlers for automated schema discovery",
+        "Managed metadata using AWS Glue Data Catalog",
+        "Queried curated datasets using Amazon Athena",
+        "Performed data validation by removing duplicates and null records",
+        "Created merchant-level aggregated analytical datasets in the Gold layer",
+      ],
+
+      technicalDecisions: [
+        "Used Medallion Architecture to separate raw, cleansed, and curated datasets",
+        "Selected Amazon S3 as the scalable object storage layer",
+        "Used AWS Glue Script Editor with PySpark for serverless ETL processing",
+        "Converted CSV files to Apache Parquet for efficient analytical queries",
+        "Used Glue Crawlers to automate schema discovery and metadata management",
+        "Queried datasets through Amazon Athena to avoid infrastructure management",
+        "Designed the pipeline to comply with AWS Academy Learner Lab service limits",
+      ],
+
+      challenges: [
+        "Managing AWS Academy Learner Lab resource limitations",
+        "Resolving Glue Catalog schema inference issues for Parquet datasets",
+        "Handling schema consistency across Bronze, Silver, and Gold layers",
+        "Designing reusable Glue jobs while staying within Glue job limits",
+      ],
+
+      outcomes: [
+        "Built a complete end-to-end AWS data lake for banking analytics",
+        "Successfully implemented Bronze, Silver, and Gold ETL workflows",
+        "Reduced storage size and improved query efficiency using Apache Parquet",
+        "Enabled serverless analytics through Amazon Athena",
+        "Created a reusable data engineering project demonstrating modern AWS ETL practices",
+      ],
+
+      githubUrl: "https://github.com/aryanjsx/BankShield-AWS-Banking-Fraud-Data-Platform",
+    },
+    {
       id: "know-india",
       name: "Know India",
       category: "Full Stack",
