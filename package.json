@@ -12,18 +12,15 @@
     "lint:fix": "eslint . --fix",
     "test": "jest",
     "test:ci": "jest --ci --coverage --passWithNoTests",
-    "analyze": "ANALYZE=true next build --webpack"
+    "analyze": "next build --webpack"
   },
   "dependencies": {
-    "@iconify/react": "^6.0.2",
     "@next/third-parties": "^16.2.6",
     "next": "^16.2.6",
     "next-sitemap": "^4.2.3",
     "react": "^19.2.5",
-    "react-awesome-reveal": "^4.3.1",
     "react-dom": "^19.2.5",
-    "react-icons": "^5.5.0",
-    "styled-components": "^6.4.1"
+    "react-icons": "^5.5.0"
   },
   "optionalDependencies": {
     "fsevents": "^2.3.3"

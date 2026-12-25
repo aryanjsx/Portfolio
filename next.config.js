@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
-const withBundleAnalyzer = process.env.ANALYZE === "true"
+const analyze = process.env.ANALYZE === "true" || process.env.npm_lifecycle_event === "analyze";
+
+const withBundleAnalyzer = analyze
   ? require("@next/bundle-analyzer")({ enabled: true })
   : (cfg) => cfg;
 
@@ -14,9 +16,6 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
-  compiler: {
-    styledComponents: true,
-  },
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

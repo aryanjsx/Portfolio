@@ -1,4 +1,10 @@
+import { experience } from "../data/experience";
+
 const SITE_URL = "https://aryankr.in";
+
+const currentRoles = experience.sections
+  .flatMap((section) => section.experiences)
+  .filter((role) => !role.endDate);
 
 export const personSchema = {
   "@context": "https://schema.org",
@@ -46,12 +52,22 @@ export const personSchema = {
   ],
   image: {
     "@type": "ImageObject",
-    url: `${SITE_URL}/logo.png`,
-    contentUrl: `${SITE_URL}/logo.png`,
-    width: 512,
-    height: 512,
+    url: `${SITE_URL}/images/profile.webp`,
+    contentUrl: `${SITE_URL}/images/profile.webp`,
+    width: 480,
+    height: 480,
   },
-  email: "me@aryankr.in",
+  email: "mailto:me@aryankr.in",
+  worksFor: currentRoles.map((role) => ({
+    "@type": "Organization",
+    name: role.company,
+    url: role.company_url,
+  })),
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Hyderabad",
+    addressCountry: "IN",
+  },
   alumniOf: {
     "@type": "CollegeOrUniversity",
     name: "Bengal Institute of Technology",
@@ -74,15 +90,30 @@ export const websiteSchema = {
   publisher: { "@id": `${SITE_URL}/#person` },
   author: { "@id": `${SITE_URL}/#person` },
   inLanguage: "en-US",
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${SITE_URL}/?q={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
-  },
 };
+
+export function projectSchema(project) {
+  const url = `${SITE_URL}/projects/${project.id}`;
+  const links = [project.liveUrl || project.url, project.githubUrl || project.repo].filter(Boolean);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "@id": `${url}#project`,
+    name: project.name,
+    headline: `${project.name} — Case Study`,
+    description: project.description || project.shortDescription,
+    url,
+    genre: project.category,
+    keywords: project.techStack?.join(", "),
+    author: { "@id": `${SITE_URL}/#person` },
+    ...(links.length > 0 && { sameAs: links }),
+  };
+}
+
+export function toJsonLd(schema) {
+  return JSON.stringify(schema).replace(/</g, "\\u003c");
+}
 
 export const profilePageSchema = {
   "@context": "https://schema.org",

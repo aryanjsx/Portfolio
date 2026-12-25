@@ -1,5 +1,4 @@
 import { generatePageMetadata } from "../../src/components/SEO/generatePageMetadata";
-import "../../src/styles/pages/developer.css";
 import DeveloperClient from "./DeveloperClient";
 
 export const metadata = generatePageMetadata({

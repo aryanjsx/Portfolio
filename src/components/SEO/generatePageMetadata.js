@@ -1,5 +1,11 @@
 const BASE_URL = "https://aryankr.in";
-const DEFAULT_IMAGE = `${BASE_URL}/seo/og-image.svg`;
+const DEFAULT_IMAGE = {
+  url: `${BASE_URL}/opengraph-image`,
+  width: 1200,
+  height: 630,
+  type: "image/png",
+  alt: "Aryan Kumar — Data Engineer",
+};
 
 const GLOBAL_TITLE =
   "Aryan Kumar | AWS Data Engineer | PySpark | SQL";
@@ -15,7 +21,6 @@ export function generatePageMetadata({
 } = {}) {
   const siteTitle = title || GLOBAL_TITLE;
   const siteDescription = description || GLOBAL_DESCRIPTION;
-  const siteImage = image || DEFAULT_IMAGE;
   const siteUrl =
     path === "/" || path === ""
       ? BASE_URL
@@ -36,15 +41,7 @@ export function generatePageMetadata({
       url: siteUrl,
       title: siteTitle,
       description: siteDescription,
-      images: [
-        {
-          url: siteImage,
-          width: 1200,
-          height: 630,
-          type: "image/svg+xml",
-          alt: "Aryan Kumar — AWS Data Engineer",
-        },
-      ],
+      images: [image || DEFAULT_IMAGE],
       siteName: "Aryan Kumar (aryanjsx)",
       locale: "en_US",
     },
@@ -52,7 +49,7 @@ export function generatePageMetadata({
       card: "summary_large_image",
       title: siteTitle,
       description: siteDescription,
-      images: [siteImage],
+      images: [image || DEFAULT_IMAGE],
       creator: "@aryanjsx",
       site: "@aryanjsx",
     },

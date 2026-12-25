@@ -1,7 +1,10 @@
+import { notFound } from "next/navigation";
 import { getAllProjectSlugs, getProjectBySlug } from "../../../src/data/projects";
 import { generatePageMetadata } from "../../../src/components/SEO/generatePageMetadata";
-import "../../../src/styles/pages/projects.css";
+import { projectSchema, toJsonLd } from "../../../src/utils/structuredData";
 import CaseStudyClient from "./CaseStudyClient";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getAllProjectSlugs().map((slug) => ({ slug }));
@@ -21,5 +24,12 @@ export async function generateMetadata({ params }) {
 
 export default async function CaseStudyPage({ params }) {
   const { slug } = await params;
-  return <CaseStudyClient slug={slug} />;
+  const project = getProjectBySlug(slug);
+  if (!project) notFound();
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(projectSchema(project)) }} />
+      <CaseStudyClient slug={slug} />
+    </>
+  );
 }

@@ -1,13 +1,14 @@
 export const projectsHeader = {
+  title: "Selected work",
   description:
-    "My portfolio includes data engineering, cloud architecture, developer tooling, and full-stack projects. Below is a selection of platforms and systems I have designed and built. 🚀",
+    "Data platforms first, plus the developer tooling and full-stack products I build along the way. Each case study covers the problem, the architecture and the trade-offs.",
 };
 
 export const npmPackages = {
   enabled: true,
-  title: "Packages",
+  title: "Published packages",
   description:
-    "A collection of open-source packages I’ve published on npm & PyPI, available to install using npm, yarn, or pip. 📦",
+    "Open-source packages I maintain on npm and PyPI, installable with npm, yarn or pip.",
   data: [
     {
       name: "Api Response",
@@ -54,16 +55,28 @@ export const projects = {
     {
       id: "aws-retail-data-lake",
       name: "AWS Retail Data Lake",
+      category: "Data Engineering",
+      featured: true,
+      accent: "#22d3ee",
+      pipeline: [
+        { label: "Sources", detail: "Retail CSV / JSON feeds" },
+        { label: "Raw zone", detail: "Amazon S3" },
+        { label: "Transform", detail: "PySpark on AWS Glue" },
+        { label: "Curated", detail: "Partitioned Parquet" },
+        { label: "Serve", detail: "Redshift + Athena" },
+      ],
       shortDescription:
         "End-to-end AWS data lake for retail analytics and reporting.",
+      // Headline numbers shown under the case study title, e.g. { value: "60%", label: "less data scanned" }.
+      impact: [],
       description:
         "Designed a cloud-native retail data lake with raw, cleansed, and curated zones, serverless processing, Redshift reporting, and production monitoring.",
       languages: [
         { name: "AWS S3", iconifyClass: "logos:aws-s3" },
         { name: "PySpark", iconifyClass: "logos:python" },
-        { name: "AWS Glue", iconifyClass: "logos:aws" },
-        { name: "Redshift", iconifyClass: "logos:aws" },
-        { name: "Athena", iconifyClass: "logos:aws" },
+        { name: "AWS Glue", iconifyClass: "logos:aws-glue" },
+        { name: "Redshift", iconifyClass: "logos:aws-redshift" },
+        { name: "Athena", iconifyClass: "logos:aws-athena" },
         { name: "Lambda", iconifyClass: "logos:aws-lambda" },
       ],
       problem:
@@ -116,6 +129,8 @@ export const projects = {
     {
       id: "know-india",
       name: "Know India",
+      category: "Full Stack",
+      accent: "#f59e0b",
       shortDescription:
         "Tourism platform for exploring India's states and territories.",
       url: "https://knowindia.aryankr.in/",
@@ -126,7 +141,7 @@ export const projects = {
         { name: "ReactJS", iconifyClass: "devicon:react" },
         { name: "Node.js", iconifyClass: "logos-nodejs" },
         { name: "Tailwind CSS", iconifyClass: "devicon:tailwindcss" },
-        { name: "MySQL", iconifyClass: "simple-icons:mysql\n" },
+        { name: "MySQL", iconifyClass: "simple-icons:mysql" },
         { name: "Material UI", iconifyClass: "devicon:materialui" },
         { name: "Chart.js", iconifyClass: "logos-chartjs" },
         { name: "Vercel", iconifyClass: "simple-icons:vercel" },
@@ -186,6 +201,8 @@ export const projects = {
     {
       id: "code-converter",
       name: "Code Converter",
+      category: "AI Tooling",
+      accent: "#a78bfa",
       shortDescription:
         "Browser-based multi-language code converter powered by LLMs.",
       url: "https://convertcodex.vercel.app",
@@ -255,6 +272,8 @@ export const projects = {
     {
       id: "aura",
       name: "AURA",
+      category: "AI Tooling",
+      accent: "#34d399",
       shortDescription:
         "Offline AI developer assistant with voice commands and system automation.",
       repo: "https://github.com/aryanjsx/AURA",
@@ -326,6 +345,8 @@ export const projects = {
     {
       id: "lyrix",
       name: "Lyrix",
+      category: "Full Stack",
+      accent: "#f472b6",
       shortDescription:
         "Modern music and podcast streaming platform powered by YouTube.",
       url: "https://elyrix.vercel.app",

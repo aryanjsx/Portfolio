@@ -1,7 +1,11 @@
-export default function Section({ children, className = "", id, style = {} }) {
+export default function Section({ id, title, children, more }) {
   return (
-    <section className={className} id={id} style={{ padding: "3rem 0", ...style }}>
+    <section className="section" aria-labelledby={id}>
+      <h2 id={id} className="section__title">
+        {title}
+      </h2>
       {children}
+      {more && <div className="section__more">{more}</div>}
     </section>
   );
 }

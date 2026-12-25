@@ -1,11 +1,11 @@
 import { generatePageMetadata } from "../../src/components/SEO/generatePageMetadata";
-import "../../src/styles/pages/projects.css";
 import ProjectsClient from "./ProjectsClient";
 
 export const metadata = generatePageMetadata({
+  title: "Projects | Aryan Kumar, Data Engineer",
   path: "/projects",
   keywords:
-    "aryanjsx, aryan kumar, aryan kumar portfolio, projects by aryanjsx, full stack developer projects, software engineer portfolio",
+    "aryanjsx, aryan kumar, aryan kumar portfolio, data engineering projects, aws data lake project, pyspark projects, aryanjsx projects",
 });
 
 export default function ProjectsPage() {
